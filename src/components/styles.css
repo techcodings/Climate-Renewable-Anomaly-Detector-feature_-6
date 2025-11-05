@@ -1,0 +1,231 @@
+/* =====================================================
+   🌟 ENERGYVERSE 2.0 – Neon Glass UI
+   ===================================================== */
+:root {
+  --bg-dark: #020b06;
+  --glass: rgba(10, 30, 15, 0.55);
+  --glass-strong: rgba(12, 35, 12, 0.8);
+  --border: rgba(170,255,90,0.35);
+  --border-glow: rgba(200,255,90,0.55);
+  --accent: #caff3a;
+  --accent2: #9aff55;
+  --text: #eaffd5;
+  --text-dim: #9effa5;
+  --shadow: 0 0 22px rgba(180,255,80,0.22);
+}
+
+/* Background */
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background: linear-gradient(180deg, #001903, #000a04);
+  color: var(--text);
+}
+
+/* Headings */
+h1, h2, h3 {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--border-glow);
+}
+
+/* =====================================================
+   🌟 GENERAL GLASS CARD
+   ===================================================== */
+div[style*="background:#1112"],
+.glass-card {
+  background: var(--glass);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  transition: .25s ease;
+}
+
+div[style*="background:#1112"]:hover,
+.glass-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 26px var(--border-glow);
+}
+
+/* =====================================================
+   🌟 LAYOUT (DESKTOP)
+   ===================================================== */
+.layout-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.card-block > div {
+  margin-bottom: 18px;
+}
+
+/* =====================================================
+   🌟 BUTTONS + INPUTS
+   ===================================================== */
+button {
+  background: var(--accent);
+  color: #000;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+button:hover {
+  background: var(--accent2);
+  box-shadow: 0 0 18px var(--border-glow);
+}
+
+input, select {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(5,15,5,0.6);
+  color: var(--text);
+  outline: none;
+}
+
+/* =====================================================
+   🌟 TABLES
+   ===================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+  font-size: 14px;
+}
+
+th, td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:hover {
+  background: rgba(200,255,90,0.08);
+  cursor: pointer;
+}
+
+/* =====================================================
+   🌟 CHART CONTAINER
+   ===================================================== */
+.chart-box, .recharts-wrapper {
+  background: var(--glass-strong) !important;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* =====================================================
+   🌟 MOBILE RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
+  .layout-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-block {
+    width: 100%;
+  }
+
+  .card-block > div {
+    margin-bottom: 20px;
+  }
+
+  h1, h2, h3 {
+    text-align: center;
+  }
+
+  button, select, input {
+    width: 100%;
+  }
+
+  div[style*="display:flex"] {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+}
+
+/* =========================================================
+   ✨ EnergyVerse Animated Effects Upgrade
+   ========================================================= */
+
+/* Neon breathing effect around sections */
+.glass-card, div[style*="background:#1112"] {
+  animation: neonPulse 4s infinite ease-in-out;
+}
+
+@keyframes neonPulse {
+  0% { box-shadow: 0 0 12px rgba(180,255,80,0.22); border-color: rgba(170,255,90,0.35); }
+  50% { box-shadow: 0 0 28px rgba(200,255,90,0.55); border-color: rgba(200,255,90,0.75); }
+  100% { box-shadow: 0 0 12px rgba(180,255,80,0.22); border-color: rgba(170,255,90,0.35); }
+}
+
+/* Button ripple click effect */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(0,0,0,0.2);
+  border-radius: 50%;
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+button:active::after {
+  width: 200px;
+  height: 200px;
+  top: 50%;
+  left: 50%;
+  opacity: 0.5;
+  transform: translate(-50%, -50%) scale(1);
+  transition: 0.4s ease-out;
+}
+
+/* Hover shine on buttons */
+button:hover {
+  position: relative;
+}
+
+button:hover::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: rgba(255,255,255,0.25);
+  transform: skewX(-20deg);
+  animation: shine 0.7s forwards;
+}
+
+@keyframes shine {
+  to { left: 100%; }
+}
+
+/* Card hover glow pulse */
+.glass-card:hover, div[style*="background:#1112"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(200,255,90,0.65);
+}
+
+
+/* Subtle breathing on headings */
+h1, h2, h3 {
+  animation: titleGlow 5s infinite ease-in-out;
+}
+
+@keyframes titleGlow {
+  0%, 100% { text-shadow: 0 0 8px rgba(200,255,90,0.35); }
+  50% { text-shadow: 0 0 15px rgba(200,255,90,0.6); }
+}
