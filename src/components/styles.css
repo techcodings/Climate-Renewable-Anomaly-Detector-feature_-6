@@ -21,6 +21,18 @@ body {
   background: linear-gradient(180deg, #001903, #000a04);
   color: var(--text);
 }
+.btn-back-top {
+  animation: pulseGlow 2s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from {
+    box-shadow: 0 0 10px rgba(186, 255, 55, 0.4);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(186, 255, 55, 0.9);
+  }
+}
 
 /* Headings */
 h1, h2, h3 {
